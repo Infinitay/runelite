@@ -1,0 +1,137 @@
+.id                       2216
+.int_arg_count            3
+.long_arg_count           0
+.obj_arg_count            0
+   sconst                 ""
+   ostore                 0
+   iconst                 0
+   istore                 3
+   get_varc_int           226 ; Gets the value of recurring_membership - If the player has recurring membership 1 else 0
+   sconst                 "welcomeScreenRecurringMembership"
+   runelite_callback
+   iconst                 1 ; If the player has recurring membership
+   if_icmpeq              LABEL8 ; Then jump to LABEL8
+   jump                   LABEL15 ; Else
+LABEL8:
+   sconst                 "<bool_m="
+   invoke                 1972
+   tostring              
+   sconst                 ">Your membership is <col=00ff00>active</col>.<br><cond,bool_m,Tap,Click> <col=00ff00>here</col> for more detail and to manage your membership."
+   join_string            3
+   ostore                 0
+   jump                   LABEL53
+LABEL15:
+   get_varp               1780
+   iconst                 1
+   if_icmpgt              LABEL19
+   jump                   LABEL26
+LABEL19:
+   sconst                 "<int_0="
+   get_varp               1780
+   tostring              
+   sconst                 ">You have <col=00ff00><int_0:spacer></col> days of membership left."
+   join_string            3
+   ostore                 0
+   jump                   LABEL53
+LABEL26:
+   get_varp               1780
+   iconst                 1
+   if_icmpeq              LABEL30
+   jump                   LABEL37
+LABEL30:
+   sconst                 "<int_0="
+   get_varp               1780
+   tostring              
+   sconst                 ">You have <col=00ff00><int_0:spacer></col> day of membership left."
+   join_string            3
+   ostore                 0
+   jump                   LABEL53
+LABEL37:
+   get_varc_int           103
+   iconst                 1
+   if_icmpeq              LABEL41
+   jump                   LABEL44
+LABEL41:
+   sconst                 "You have no membership credit left.<br><br><col=ff9040>Subscribe to retain your membership status!</col>"
+   ostore                 0
+   jump                   LABEL53
+LABEL44:
+   get_varc_int           103
+   iconst                 0
+   if_icmpeq              LABEL48
+   jump                   LABEL51
+LABEL48:
+   sconst                 "You are not a member.<br>Subscribe to access extra skills, areas,<br>quests, and more."
+   ostore                 0
+   jump                   LABEL53
+LABEL51:
+   iconst                 1
+   istore                 3
+LABEL53:
+   get_varc_int           226
+   iconst                 0
+   if_icmpeq              LABEL57
+   jump                   LABEL69
+LABEL57:
+   get_varp               1780
+   iconst                 3
+   if_icmple              LABEL61
+   jump                   LABEL69
+LABEL61:
+   get_varc_int           103
+   iconst                 1
+   if_icmpeq              LABEL65
+   jump                   LABEL69
+LABEL65:
+   oload                  0
+   sconst                 "<br><col=ff9040>Renew now to avoid losing your</col><br><col=ff9040>membership status!</col>"
+   join_string            2
+   ostore                 0
+LABEL69:
+   invoke                 1972
+   iconst                 0
+   if_icmpeq              LABEL73
+   jump                   LABEL85
+LABEL73:
+   iconst                 69
+   iconst                 0
+   iload                  2
+   sconst                 "ii"
+   iload                  0
+   if_setonmouserepeat   
+   iconst                 69
+   iconst                 1
+   iload                  2
+   sconst                 "ii"
+   iload                  0
+   if_setonmouseleave    
+LABEL85:
+   iload                  3
+   iconst                 1
+   if_icmpeq              LABEL89
+   jump                   LABEL100
+LABEL89:
+   iconst                 2215
+   iload                  0
+   iload                  1
+   iload                  2
+   sconst                 "iii"
+   iload                  1
+   if_setontimer         
+   sconst                 ""
+   iload                  1
+   if_settext            
+   jump                   LABEL107
+LABEL100:
+   oload                  0
+   iload                  1
+   if_settext            
+   iconst                 -1
+   sconst                 ""
+   iload                  1
+   if_setontimer         
+LABEL107:
+   iconst                 1
+   iload                  2
+   if_sethide            
+   return                
